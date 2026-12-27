@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-27T07:03:58.885794Z",
+  "_captured_run_id": "r_f02721913ccd434181d4f6d6b355c0f1",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set OUTCD.AMOSTRA_PESS has 27 observations and 19 variables.",
+    "NOTE: The data set OUTCD.CONTAGEM_MACRO has 3 observations and 4 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

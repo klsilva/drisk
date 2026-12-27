@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_cenario1_contagem_domicilio",
+  "source_file": "SAS/Cenário 1/P03 - Contagem Unicidade Domicílio.sas",
+  "source_blob_sha": "a79a59d6601c076dae56bb3120febe9adf869e4f",
+  "source_commit": "fb13ba4bd41192909619e41d79b7f200d54cf194",
+  "notes": "P03 household-level counts per key variable on 27 mock person rows. Comments converted to UTF-8, libname path set to '.'."
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_cenario1_merge_unicidade_domicilio",
+  "source_file": "SAS/Cenário 1/P04 - Merge Unicidade Domicílio.sas",
+  "source_blob_sha": "503609f056228ec9497631d5d7e409b9cc9a9ad2",
+  "source_commit": "fb13ba4bd41192909619e41d79b7f200d54cf194",
+  "notes": "P03 followed by P04 merge, plus a proc print of the merged household table. Mock input, libname path set to '.'."
+}

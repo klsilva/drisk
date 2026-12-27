@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_cenario1_unicidade_individual",
+  "source_file": "SAS/Cenário 1/P01 - Unicidade Individual.sas",
+  "source_blob_sha": "237456bd2c8610f12789a564cbb5996c49f662de",
+  "source_commit": "fb13ba4bd41192909619e41d79b7f200d54cf194",
+  "notes": "P01 uniqueness counts per geographic level (UF, cod_mun, macro, meso, micro, Brasil) on 27 mock person rows; the apond and rm sections are not included. Comments converted to UTF-8, libname path set to '.'."
+}
