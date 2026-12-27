@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_cenario1_contagem_individual",
+  "source_file": "SAS/Cenário 1/P02 - Contagem Unicidade Individual.sas",
+  "source_blob_sha": "c85c257b5ef62bdef5bee5f5ed0cfbec6c41a0ef",
+  "source_commit": "fb13ba4bd41192909619e41d79b7f200d54cf194",
+  "notes": "P01 fragment followed by P02 counts (apond and rm sections not included). Mock input, libname path set to '.'."
+}

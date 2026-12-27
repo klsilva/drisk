@@ -1,0 +1,1899 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          libname outCD ".";
+NOTE: Libref OUTCD was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_9ff57ad1ec2546cfa2c6bbe5ccf17b3b
+4
+5          data outcd.amostra_pess;
+6          	input uf cod_mun apond controle macro meso micro rm sexo idade cor_raca dificul_ouv dificul_cam dificul_enx pais_nasc instrucao;
+7          	length cat_mun cat_meso cat_micro 8;
+8          	cat_mun=cod_mun; cat_meso=meso; cat_micro=micro;
+9          	datalines;
+37         ;
+38         run;
+
+NOTE: The data set OUTCD.AMOSTRA_PESS has 27 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+39
+40         /* Realiza contagem para cada uma das variáveis do Cenário 1 para a unidade de investigação domicílio */
+41
+42         options nodate nocenter ls=132 ps = 80;
+NOTE: Option LS changed to 132.
+NOTE: Option PS changed to 80.
+43         libname outCD ".";
+NOTE: Libref OUTCD was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_9ff57ad1ec2546cfa2c6bbe5ccf17b3b
+44
+45         /* contagem por sexo */
+46         data outCD.dom_sexo;
+47         	set outCD.amostra_pess;
+48         	by  UF cat_mun apond controle;
+49         	retain n_dom sexo1 sexo2 n_pess;
+50         	keep UF  cat_mun apond cat_micro cat_meso macro rm controle n_dom sexo1 sexo2 n_pess;
+51         	label n_dom  = "Número de domicílios"
+52         		n_pess = "Número de pessoas"
+53         		sexo1="Masculino"
+54         		sexo2="Feminino";
+55
+56         	if first.UF or first.cat_mun or first.apond or first.cat_micro or first.cat_meso or first.macro or first.rm or first.controle then
+57         		do;
+58         			n_dom  = 1;
+59         			n_pess = 0;
+60         			sexo1 = 0;
+61         			sexo2 = 0;
+62         		end;
+63
+64         	n_pess + 1;
+65
+66         	if sexo = 1 then
+67         		sexo1 +1;
+68         	else if sexo = 2 then
+69         		sexo2 +1;
+70
+71         	if last.UF or last.cat_mun or last.apond or last.cat_micro or last.cat_meso or last.macro or last.rm or last.controle then
+72         		output;
+73
+74         	/* contagem por idades */
+75         data outCD.dom_idade;
+NOTE: Variable first.cat_micro is uninitialized.
+NOTE: Variable first.cat_meso is uninitialized.
+NOTE: Variable first.macro is uninitialized.
+NOTE: Variable first.rm is uninitialized.
+NOTE: Variable last.cat_micro is uninitialized.
+NOTE: Variable last.cat_meso is uninitialized.
+NOTE: Variable last.macro is uninitialized.
+NOTE: Variable last.rm is uninitialized.
+
+NOTE: There were 27 observations read from the data set OUTCD.AMOSTRA_PESS.
+NOTE: The data set OUTCD.DOM_SEXO has 16 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+76         	set outCD.amostra_pess;
+77         	by  UF cat_mun apond controle;
+78         	retain n_dom idade0 idade1 idade2 idade3 idade4 idade5 idade6 idade7 idade8 idade9 idade10 idade11 idade12 idade13
+79         		idade14 idade15 idade16 idade17 idade18 idade19 idade20 idade21 idade22 idade23 idade24 idade25 idade26 idade27
+80         		idade28 idade29 idade30 idade31 idade32 idade33 idade34 idade35 idade36 idade37 idade38 idade39 idade40 idade41
+81         		idade42 idade43 idade44 idade45 idade46 idade47 idade48 idade49 idade50 idade51 idade52 idade53 idade54 idade55
+82         		idade56 idade57 idade58 idade59 idade60 idade61 idade62 idade63 idade64 idade65 idade66 idade67 idade68 idade69
+83         		idade70 idade71 idade72 idade73 idade74 idade75 idade76 idade77 idade78 idade79 idade80 idade81 idade82 idade83
+84         		idade84 idade85 idade86 idade87 idade88 idade89 idade90 idade91 idade92 idade93 idade94 idade95 idade96 idade97
+85         		idade98 idade99 idade100 idade101 idade102 idade103 idade104 idade105 idade106 idade107 idade108 idade109
+86         		idade110 idade111 idade112 idade113 idade114 idade115 idade116 idade117 idade118 idade119 idade120
+87         		idade121 idade122 idade123 idade124 idade125 idade126 idade127 idade128 idade129 idade130 idade131
+88         		idade132 idade133 idade134 idade135 idade136 idade137 idade138 idade139  n_pess;
+89         	keep UF  cat_mun apond cat_micro cat_meso macro rm controle n_dom idade0 idade1 idade2 idade3 idade4 idade5
+90         		idade6 idade7 idade8 idade9 idade10 idade11 idade12 idade13 idade14 idade15 idade16 idade17 idade18 idade19
+91         		idade20 idade21 idade22 idade23 idade24 idade25 idade26 idade27 idade28 idade29 idade30 idade31
+92         		idade32 idade33 idade34 idade35 idade36 idade37 idade38 idade39 idade40 idade41
+93         		idade42 idade43 idade44 idade45 idade46 idade47 idade48 idade49 idade50 idade51 idade52 idade53 idade54 idade55
+94         		idade56 idade57 idade58 idade59 idade60 idade61 idade62 idade63 idade64 idade65 idade66 idade67 idade68 idade69
+95         		idade70 idade71 idade72 idade73 idade74 idade75 idade76 idade77 idade78 idade79 idade80 idade81 idade82 idade83
+96         		idade84 idade85 idade86 idade87 idade88 idade89 idade90 idade91 idade92 idade93 idade94 idade95 idade96 idade97
+97         		idade98 idade99 idade100 idade101 idade102 idade103 idade104 idade105 idade106 idade107 idade108 idade109
+98         		idade110 idade111 idade112 idade113 idade114 idade115 idade116 idade117 idade118 idade119 idade120
+99         		idade121 idade122 idade123 idade124 idade125 idade126 idade127 idade128 idade129 idade130 idade131
+100        		idade132 idade133 idade134 idade135 idade136 idade137 idade138 idade139 n_pess;
+101        	label n_dom  = "Número de domicílios"
+102        		n_pess = "Número de pessoas"
+103        		idade0="0"
+104        		idade1="1"
+105        		idade2="2"
+106        		idade3="3"
+107        		idade4="4"
+108        		idade5="5"
+109        		idade6="6"
+110        		idade7="7"
+111        		idade8="8"
+112        		idade9="9"
+113        		idade10="10"
+114        		idade11="11"
+115        		idade12="12"
+116        		idade13="13"
+117        		idade14="14"
+118        		idade15="15"
+119        		idade16="16"
+120        		idade17="17"
+121        		idade18="18"
+122        		idade19="19"
+123        		idade20="20"
+124        		idade21="21"
+125        		idade22="22"
+126        		idade23="23"
+127        		idade24="24"
+128        		idade25="25"
+129        		idade26="26"
+130        		idade27="27"
+131        		idade28="28"
+132        		idade29="29"
+133        		idade30="30"
+134        		idade31="31"
+135        		idade32="32"
+136        		idade33="33"
+137        		idade34="34"
+138        		idade35="35"
+139        		idade36="36"
+140        		idade37="37"
+141        		idade38="38"
+142        		idade39="39"
+143        		idade40="40"
+144        		idade41="41"
+145        		idade42="42"
+146        		idade43="43"
+147        		idade44="44"
+148        		idade45="45"
+149        		idade46="46"
+150        		idade47="47"
+151        		idade48="48"
+152        		idade49="49"
+153        		idade50="50"
+154        		idade51="51"
+155        		idade52="52"
+156        		idade53="53"
+157        		idade54="54"
+158        		idade55="55"
+159        		idade56="56"
+160        		idade57="57"
+161        		idade58="58"
+162        		idade59="59"
+163        		idade60="60"
+164        		idade61="61"
+165        		idade62="62"
+166        		idade63="63"
+167        		idade64="64"
+168        		idade65="65"
+169        		idade66="66"
+170        		idade67="67"
+171        		idade68="68"
+172        		idade69="69"
+173        		idade70="70"
+174        		idade71="71"
+175        		idade72="72"
+176        		idade73="73"
+177        		idade74="74"
+178        		idade75="75"
+179        		idade76="76"
+180        		idade77="77"
+181        		idade78="78"
+182        		idade79="79"
+183        		idade80="80"
+184        		idade81="81"
+185        		idade82="82"
+186        		idade83="83"
+187        		idade84="84"
+188        		idade85="85"
+189        		idade86="86"
+190        		idade87="87"
+191        		idade88="88"
+192        		idade89="89"
+193        		idade90="90"
+194        		idade91="91"
+195        		idade92="92"
+196        		idade93="93"
+197        		idade94="94"
+198        		idade95="95"
+199        		idade96="96"
+200        		idade97="97"
+201        		idade98="98"
+202        		idade99="99"
+203        		idade100="100"
+204        		idade101="101"
+205        		idade102="102"
+206        		idade103="103"
+207        		idade104="104"
+208        		idade105="105"
+209        		idade106="106"
+210        		idade107="107"
+211        		idade108="108"
+212        		idade109="109"
+213        		idade110="110"
+214        		idade111="111"
+215        		idade112="112"
+216        		idade113="113"
+217        		idade114="114"
+218        		idade115="115"
+219        		idade116="116"
+220        		idade117="117"
+221        		idade118="118"
+222        		idade119="119"
+223        		idade120="120"
+224        		idade121="121"
+225        		idade122="122"
+226        		idade123="123"
+227        		idade124="124"
+228        		idade125="125"
+229        		idade126="126"
+230        		idade127="127"
+231        		idade128="128"
+232        		idade129="129"
+233        		idade130="130"
+234        		idade131="131"
+235        		idade132="132"
+236        		idade133="133"
+237        		idade134="134"
+238        		idade135="135"
+239        		idade136="136"
+240        		idade137="137"
+241        		idade138="138"
+242        		idade139="139";
+243
+244        	if first.UF or first.cat_mun or first.apond or first.cat_micro or first.cat_meso or first.macro or first.rm or first.controle then
+245        		do;
+246        			n_dom  = 1;
+247        			n_pess = 0;
+248        			idade0=0;
+249        			idade1=0;
+250        			idade2=0;
+251        			idade3=0;
+252        			idade4=0;
+253        			idade5=0;
+254        			idade6=0;
+255        			idade7=0;
+256        			idade8=0;
+257        			idade9=0;
+258        			idade10=0;
+259        			idade11=0;
+260        			idade12=0;
+261        			idade13=0;
+262        			idade14=0;
+263        			idade15=0;
+264        			idade16=0;
+265        			idade17=0;
+266        			idade18=0;
+267        			idade19=0;
+268        			idade20=0;
+269        			idade21=0;
+270        			idade22=0;
+271        			idade23=0;
+272        			idade24=0;
+273        			idade25=0;
+274        			idade26=0;
+275        			idade27=0;
+276        			idade28=0;
+277        			idade29=0;
+278        			idade30=0;
+279        			idade31=0;
+280        			idade32=0;
+281        			idade33=0;
+282        			idade34=0;
+283        			idade35=0;
+284        			idade36=0;
+285        			idade37=0;
+286        			idade38=0;
+287        			idade39=0;
+288        			idade40=0;
+289        			idade41=0;
+290        			idade42=0;
+291        			idade43=0;
+292        			idade44=0;
+293        			idade45=0;
+294        			idade46=0;
+295        			idade47=0;
+296        			idade48=0;
+297        			idade49=0;
+298        			idade50=0;
+299        			idade51=0;
+300        			idade52=0;
+301        			idade53=0;
+302        			idade54=0;
+303        			idade55=0;
+304        			idade56=0;
+305        			idade57=0;
+306        			idade58=0;
+307        			idade59=0;
+308        			idade60=0;
+309        			idade61=0;
+310        			idade62=0;
+311        			idade63=0;
+312        			idade64=0;
+313        			idade65=0;
+314        			idade66=0;
+315        			idade67=0;
+316        			idade68=0;
+317        			idade69=0;
+318        			idade70=0;
+319        			idade71=0;
+320        			idade72=0;
+321        			idade73=0;
+322        			idade74=0;
+323        			idade75=0;
+324        			idade76=0;
+325        			idade77=0;
+326        			idade78=0;
+327        			idade79=0;
+328        			idade80=0;
+329        			idade81=0;
+330        			idade82=0;
+331        			idade83=0;
+332        			idade84=0;
+333        			idade85=0;
+334        			idade86=0;
+335        			idade87=0;
+336        			idade88=0;
+337        			idade89=0;
+338        			idade90=0;
+339        			idade91=0;
+340        			idade92=0;
+341        			idade93=0;
+342        			idade94=0;
+343        			idade95=0;
+344        			idade96=0;
+345        			idade97=0;
+346        			idade98=0;
+347        			idade99=0;
+348        			idade100=0;
+349        			idade101=0;
+350        			idade102=0;
+351        			idade103=0;
+352        			idade104=0;
+353        			idade105=0;
+354        			idade106=0;
+355        			idade107=0;
+356        			idade108=0;
+357        			idade109=0;
+358        			idade110=0;
+359        			idade111=0;
+360        			idade112=0;
+361        			idade113=0;
+362        			idade114=0;
+363        			idade115=0;
+364        			idade116=0;
+365        			idade117=0;
+366        			idade118=0;
+367        			idade119=0;
+368        			idade120=0;
+369        			idade121=0;
+370        			idade122=0;
+371        			idade123=0;
+372        			idade124=0;
+373        			idade125=0;
+374        			idade126=0;
+375        			idade127=0;
+376        			idade128=0;
+377        			idade129=0;
+378        			idade130=0;
+379        			idade131=0;
+380        			idade132=0;
+381        			idade133=0;
+382        			idade134=0;
+383        			idade135=0;
+384        			idade136=0;
+385        			idade137=0;
+386        			idade138=0;
+387        			idade139=0;
+388        		end;
+389
+390        	n_pess + 1;
+391
+392        	if idade =  0 then
+393        		idade0  +1;
+394        	else if idade =  1  then
+395        		idade1  +1;
+396        	else if idade =  2  then
+397        		idade2  +1;
+398        	else if idade =  3  then
+399        		idade3  +1;
+400        	else if idade =  4  then
+401        		idade4  +1;
+402        	else if idade =  5  then
+403        		idade5  +1;
+404        	else if idade =  6  then
+405        		idade6  +1;
+406        	else if idade =  7  then
+407        		idade7  +1;
+408        	else if idade =  8  then
+409        		idade8  +1;
+410        	else if idade =  9  then
+411        		idade9  +1;
+412        	else if idade =  10  then
+413        		idade10  +1;
+414        	else if idade =  11  then
+415        		idade11  +1;
+416        	else if idade =  12  then
+417        		idade12  +1;
+418        	else if idade =  13  then
+419        		idade13  +1;
+420        	else if idade =  14  then
+421        		idade14  +1;
+422        	else if idade =  15  then
+423        		idade15  +1;
+424        	else if idade =  16  then
+425        		idade16  +1;
+426        	else if idade =  17  then
+427        		idade17  +1;
+428        	else if idade =  18  then
+429        		idade18  +1;
+430        	else if idade =  19  then
+431        		idade19  +1;
+432        	else if idade =  20  then
+433        		idade20  +1;
+434        	else if idade =  21  then
+435        		idade21  +1;
+436        	else if idade =  22  then
+437        		idade22  +1;
+438        	else if idade =  23  then
+439        		idade23  +1;
+440        	else if idade =  24  then
+441        		idade24  +1;
+442        	else if idade =  25  then
+443        		idade25  +1;
+444        	else if idade =  26  then
+445        		idade26  +1;
+446        	else if idade =  27  then
+447        		idade27  +1;
+448        	else if idade =  28  then
+449        		idade28  +1;
+450        	else if idade =  29  then
+451        		idade29  +1;
+452        	else if idade =  30  then
+453        		idade30  +1;
+454        	else if idade =  31  then
+455        		idade31  +1;
+456        	else if idade =  32  then
+457        		idade32  +1;
+458        	else if idade =  33  then
+459        		idade33  +1;
+460        	else if idade =  34  then
+461        		idade34  +1;
+462        	else if idade =  35  then
+463        		idade35  +1;
+464        	else if idade =  36  then
+465        		idade36  +1;
+466        	else if idade =  37  then
+467        		idade37  +1;
+468        	else if idade =  38  then
+469        		idade38  +1;
+470        	else if idade =  39  then
+471        		idade39  +1;
+472        	else if idade =  40  then
+473        		idade40  +1;
+474        	else if idade =  41  then
+475        		idade41  +1;
+476        	else if idade =  42  then
+477        		idade42  +1;
+478        	else if idade =  43  then
+479        		idade43  +1;
+480        	else if idade =  44  then
+481        		idade44  +1;
+482        	else if idade =  45  then
+483        		idade45  +1;
+484        	else if idade =  46  then
+485        		idade46  +1;
+486        	else if idade =  47  then
+487        		idade47  +1;
+488        	else if idade =  48  then
+489        		idade48  +1;
+490        	else if idade =  49  then
+491        		idade49  +1;
+492        	else if idade =  50  then
+493        		idade50  +1;
+494        	else if idade =  51  then
+495        		idade51  +1;
+496        	else if idade =  52  then
+497        		idade52  +1;
+498        	else if idade =  53  then
+499        		idade53  +1;
+500        	else if idade =  54  then
+501        		idade54  +1;
+502        	else if idade =  55  then
+503        		idade55  +1;
+504        	else if idade =  56  then
+505        		idade56  +1;
+506        	else if idade =  57  then
+507        		idade57  +1;
+508        	else if idade =  58  then
+509        		idade58  +1;
+510        	else if idade =  59  then
+511        		idade59  +1;
+512        	else if idade =  60  then
+513        		idade60  +1;
+514        	else if idade =  61  then
+515        		idade61  +1;
+516        	else if idade =  62  then
+517        		idade62  +1;
+518        	else if idade =  63  then
+519        		idade63  +1;
+520        	else if idade =  64  then
+521        		idade64  +1;
+522        	else if idade =  65  then
+523        		idade65  +1;
+524        	else if idade =  66  then
+525        		idade66  +1;
+526        	else if idade =  67  then
+527        		idade67  +1;
+528        	else if idade =  68  then
+529        		idade68  +1;
+530        	else if idade =  69  then
+531        		idade69  +1;
+532        	else if idade =  70  then
+533        		idade70  +1;
+534        	else if idade =  71  then
+535        		idade71  +1;
+536        	else if idade =  72  then
+537        		idade72  +1;
+538        	else if idade =  73  then
+539        		idade73  +1;
+540        	else if idade =  74  then
+541        		idade74  +1;
+542        	else if idade =  75  then
+543        		idade75  +1;
+544        	else if idade =  76  then
+545        		idade76  +1;
+546        	else if idade =  77  then
+547        		idade77  +1;
+548        	else if idade =  78  then
+549        		idade78  +1;
+550        	else if idade =  79  then
+551        		idade79  +1;
+552        	else if idade =  80  then
+553        		idade80  +1;
+554        	else if idade =  81  then
+555        		idade81  +1;
+556        	else if idade =  82  then
+557        		idade82  +1;
+558        	else if idade =  83  then
+559        		idade83  +1;
+560        	else if idade =  84  then
+561        		idade84  +1;
+562        	else if idade =  85  then
+563        		idade85  +1;
+564        	else if idade =  86  then
+565        		idade86  +1;
+566        	else if idade =  87  then
+567        		idade87  +1;
+568        	else if idade =  88  then
+569        		idade88  +1;
+570        	else if idade =  89  then
+571        		idade89  +1;
+572        	else if idade =  90  then
+573        		idade90  +1;
+574        	else if idade =  91  then
+575        		idade91  +1;
+576        	else if idade =  92  then
+577        		idade92  +1;
+578        	else if idade =  93  then
+579        		idade93  +1;
+580        	else if idade =  94  then
+581        		idade94  +1;
+582        	else if idade =  95  then
+583        		idade95  +1;
+584        	else if idade =  96  then
+585        		idade96  +1;
+586        	else if idade =  97  then
+587        		idade97  +1;
+588        	else if idade =  98  then
+589        		idade98  +1;
+590        	else if idade =  99  then
+591        		idade99  +1;
+592        	else if idade =  100  then
+593        		idade100  +1;
+594        	else if idade =  101  then
+595        		idade101  +1;
+596        	else if idade =  102  then
+597        		idade102  +1;
+598        	else if idade =  103  then
+599        		idade103  +1;
+600        	else if idade =  104  then
+601        		idade104  +1;
+602        	else if idade =  105  then
+603        		idade105  +1;
+604        	else if idade =  106  then
+605        		idade106  +1;
+606        	else if idade =  107  then
+607        		idade107  +1;
+608        	else if idade =  108  then
+609        		idade108  +1;
+610        	else if idade =  109  then
+611        		idade109  +1;
+612        	else if idade =  110  then
+613        		idade110  +1;
+614        	else if idade =  111  then
+615        		idade111  +1;
+616        	else if idade =  112  then
+617        		idade112  +1;
+618        	else if idade =  113  then
+619        		idade113  +1;
+620        	else if idade =  114  then
+621        		idade114  +1;
+622        	else if idade =  115  then
+623        		idade115  +1;
+624        	else if idade =  116  then
+625        		idade116  +1;
+626        	else if idade =  117  then
+627        		idade117  +1;
+628        	else if idade =  118  then
+629        		idade118  +1;
+630        	else if idade =  119  then
+631        		idade119  +1;
+632        	else if idade =  120  then
+633        		idade120  +1;
+634        	else if idade =  121  then
+635        		idade121  +1;
+636        	else if idade =  122  then
+637        		idade122  +1;
+638        	else if idade =  123  then
+639        		idade123  +1;
+640        	else if idade =  124  then
+641        		idade124  +1;
+642        	else if idade =  125  then
+643        		idade125  +1;
+644        	else if idade =  126  then
+645        		idade126  +1;
+646        	else if idade =  127  then
+647        		idade127  +1;
+648        	else if idade =  128  then
+649        		idade128  +1;
+650        	else if idade =  129  then
+651        		idade129  +1;
+652        	else if idade =  130  then
+653        		idade130  +1;
+654        	else if idade =  131  then
+655        		idade131  +1;
+656        	else if idade =  132  then
+657        		idade132  +1;
+658        	else if idade =  133  then
+659        		idade133  +1;
+660        	else if idade =  134  then
+661        		idade134  +1;
+662        	else if idade =  135  then
+663        		idade135  +1;
+664        	else if idade =  136  then
+665        		idade136  +1;
+666        	else if idade =  137  then
+667        		idade137  +1;
+668        	else if idade =  138  then
+669        		idade138  +1;
+670        	else if idade =  139  then
+671        		idade139  +1;
+672
+673        	if last.UF or last.cat_mun or last.apond or last.cat_micro or last.cat_meso or last.macro or last.rm or last.controle then
+674        		output;
+675
+676        	/*contagem cor_raca */
+677        data outCD.dom_cor_raca;
+NOTE: Variable first.cat_micro is uninitialized.
+NOTE: Variable first.cat_meso is uninitialized.
+NOTE: Variable first.macro is uninitialized.
+NOTE: Variable first.rm is uninitialized.
+NOTE: Variable last.cat_micro is uninitialized.
+NOTE: Variable last.cat_meso is uninitialized.
+NOTE: Variable last.macro is uninitialized.
+NOTE: Variable last.rm is uninitialized.
+
+NOTE: There were 27 observations read from the data set OUTCD.AMOSTRA_PESS.
+NOTE: The data set OUTCD.DOM_IDADE has 16 observations and 150 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+678        	set outCD.amostra_pess;
+679        	by  UF cat_mun apond controle;
+680        	retain n_dom cor_raca1 cor_raca2 cor_raca3 cor_raca4 cor_raca5 cor_raca6 n_pess;
+681        	keep UF  cat_mun apond cat_micro cat_meso macro rm controle n_dom cor_raca1 cor_raca2 cor_raca3 cor_raca4 cor_raca5 cor_raca6 n_pess;
+682        	label n_dom  = "Número de domicílios"
+683        		n_pess = "Número de pessoas"
+684        		cor_raca1="Branca"
+685        		cor_raca2="Preta"
+686        		cor_raca3="Amarela"
+687        		cor_raca4="Parda"
+688        		cor_raca5="Indígena"
+689        		cor_raca6="Ignorado";
+690
+691        	if first.UF or first.cat_mun or first.apond or first.cat_micro or first.cat_meso or first.macro or first.rm or first.controle then
+692        		do;
+693        			n_dom  = 1;
+694        			n_pess = 0;
+695        			cor_raca1=0;
+696        			cor_raca2=0;
+697        			cor_raca3=0;
+698        			cor_raca4=0;
+699        			cor_raca5=0;
+700        			cor_raca6=0;
+701        		end;
+702
+703        	n_pess + 1;
+704
+705        	if cor_raca =  1 then
+706        		cor_raca1  +1;
+707        	else if cor_raca =  2  then
+708        		cor_raca2  +1;
+709        	else if cor_raca =  3  then
+710        		cor_raca3  +1;
+711        	else if cor_raca =  4  then
+712        		cor_raca4  +1;
+713        	else if cor_raca =  5  then
+714        		cor_raca5  +1;
+715        	else if cor_raca =  9  then
+716        		cor_raca6  +1;
+717
+718        	if last.UF or last.cat_mun or last.apond or last.cat_micro or last.cat_meso or last.macro or last.rm or last.controle then
+719        		output;
+720
+721        	/* dificul_cam */
+722        data outCD.dom_dificul_cam;
+NOTE: Variable first.cat_micro is uninitialized.
+NOTE: Variable first.cat_meso is uninitialized.
+NOTE: Variable first.macro is uninitialized.
+NOTE: Variable first.rm is uninitialized.
+NOTE: Variable last.cat_micro is uninitialized.
+NOTE: Variable last.cat_meso is uninitialized.
+NOTE: Variable last.macro is uninitialized.
+NOTE: Variable last.rm is uninitialized.
+
+NOTE: There were 27 observations read from the data set OUTCD.AMOSTRA_PESS.
+NOTE: The data set OUTCD.DOM_COR_RACA has 16 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+723        	set outCD.amostra_pess;
+724        	by  UF cat_mun apond controle;
+725        	retain n_dom dificul_cam1 dificul_cam2 dificul_cam3 dificul_cam4 dificul_cam5 n_pess;
+726        	keep UF  cat_mun apond cat_micro cat_meso macro rm controle n_dom dificul_cam1 dificul_cam2 dificul_cam3 dificul_cam4 dificul_cam5 n_pess;
+727        	label n_dom  = "Número de domicílios"
+728        		n_pess = "Número de pessoas"
+729        		dificul_cam1="Sim, não consegue de modo algum"
+730        		dificul_cam2="Sim, grande dificuldade"
+731        		dificul_cam3="Sim, alguma dificuldade"
+732        		dificul_cam4="Não, nenhuma dificuldade"
+733        		dificul_cam5="Ignorado";
+734
+735        	if first.UF or first.cat_mun or first.apond or first.cat_micro or first.cat_meso or first.macro or first.rm or first.controle then
+736        		do;
+737        			n_dom  = 1;
+738        			n_pess = 0;
+739        			dificul_cam1=0;
+740        			dificul_cam2=0;
+741        			dificul_cam3=0;
+742        			dificul_cam4=0;
+743        			dificul_cam5=0;
+744        		end;
+745
+746        	n_pess + 1;
+747
+748        	if dificul_cam =  1 then
+749        		dificul_cam1  +1;
+750        	else if dificul_cam =  2  then
+751        		dificul_cam2  +1;
+752        	else if dificul_cam =  3  then
+753        		dificul_cam3  +1;
+754        	else if dificul_cam =  4  then
+755        		dificul_cam4  +1;
+756        	else if dificul_cam =  9  then
+757        		dificul_cam5  +1;
+758
+759        	if last.UF or last.cat_mun or last.apond or last.cat_micro or last.cat_meso or last.macro or last.rm or last.controle then
+760        		output;
+761
+762        	/* dificul_ouv */
+763        data outCD.dom_dificul_ouv;
+NOTE: Variable first.cat_micro is uninitialized.
+NOTE: Variable first.cat_meso is uninitialized.
+NOTE: Variable first.macro is uninitialized.
+NOTE: Variable first.rm is uninitialized.
+NOTE: Variable last.cat_micro is uninitialized.
+NOTE: Variable last.cat_meso is uninitialized.
+NOTE: Variable last.macro is uninitialized.
+NOTE: Variable last.rm is uninitialized.
+
+NOTE: There were 27 observations read from the data set OUTCD.AMOSTRA_PESS.
+NOTE: The data set OUTCD.DOM_DIFICUL_CAM has 16 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+764        	set outCD.amostra_pess;
+765        	by  UF cat_mun apond controle;
+766        	retain n_dom dificul_ouv1 dificul_ouv2 dificul_ouv3 dificul_ouv4 dificul_ouv5 n_pess;
+767        	keep UF  cat_mun apond cat_micro cat_meso macro rm controle n_dom dificul_ouv1 dificul_ouv2 dificul_ouv3 dificul_ouv4 dificul_ouv5 n_pess;
+768        	label n_dom  = "Número de domicílios"
+769        		n_pess = "Número de pessoas"
+770        		dificul_ouv1="Sim, não consegue de modo algum"
+771        		dificul_ouv2="Sim, grande dificuldade"
+772        		dificul_ouv3="Sim, alguma dificuldade"
+773        		dificul_ouv4="Não, nenhuma dificuldade"
+774        		dificul_ouv5="Ignorado";
+775
+776        	if first.UF or first.cat_mun or first.apond or first.cat_micro or first.cat_meso or first.macro or first.rm or first.controle then
+777        		do;
+778        			n_dom  = 1;
+779        			n_pess = 0;
+780        			dificul_ouv1=0;
+781        			dificul_ouv2=0;
+782        			dificul_ouv3=0;
+783        			dificul_ouv4=0;
+784        			dificul_ouv5=0;
+785        		end;
+786
+787        	n_pess + 1;
+788
+789        	if dificul_ouv =  1 then
+790        		dificul_ouv1  +1;
+791        	else if dificul_ouv =  2  then
+792        		dificul_ouv2  +1;
+793        	else if dificul_ouv =  3  then
+794        		dificul_ouv3  +1;
+795        	else if dificul_ouv =  4  then
+796        		dificul_ouv4  +1;
+797        	else if dificul_ouv =  9  then
+798        		dificul_ouv5  +1;
+799
+800        	if last.UF or last.cat_mun or last.apond or last.cat_micro or last.cat_meso or last.macro or last.rm or last.controle then
+801        		output;
+802
+803        	/* dificul_enx */
+804        data outCD.dom_dificul_enx;
+NOTE: Variable first.cat_micro is uninitialized.
+NOTE: Variable first.cat_meso is uninitialized.
+NOTE: Variable first.macro is uninitialized.
+NOTE: Variable first.rm is uninitialized.
+NOTE: Variable last.cat_micro is uninitialized.
+NOTE: Variable last.cat_meso is uninitialized.
+NOTE: Variable last.macro is uninitialized.
+NOTE: Variable last.rm is uninitialized.
+
+NOTE: There were 27 observations read from the data set OUTCD.AMOSTRA_PESS.
+NOTE: The data set OUTCD.DOM_DIFICUL_OUV has 16 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+805        	set outCD.amostra_pess;
+806        	by  UF cat_mun apond controle;
+807        	retain n_dom dificul_enx1 dificul_enx2 dificul_enx3 dificul_enx4 dificul_enx5 n_pess;
+808        	keep UF  cat_mun apond cat_micro cat_meso macro rm controle n_dom dificul_enx1 dificul_enx2 dificul_enx3 dificul_enx4 dificul_enx5 n_pess;
+809        	label n_dom  = "Número de domicílios"
+810        		n_pess = "Número de pessoas"
+811        		dificul_enx1="Sim, não consegue de modo algum"
+812        		dificul_enx2="Sim, grande dificuldade"
+813        		dificul_enx3="Sim, alguma dificuldade"
+814        		dificul_enx4="Não, nenhuma dificuldade"
+815        		dificul_enx5="Ignorado";
+816
+817        	if first.UF or first.cat_mun or first.apond or first.cat_micro or first.cat_meso or first.macro or first.rm or first.controle then
+818        		do;
+819        			n_dom  = 1;
+820        			n_pess = 0;
+821        			dificul_enx1=0;
+822        			dificul_enx2=0;
+823        			dificul_enx3=0;
+824        			dificul_enx4=0;
+825        			dificul_enx5=0;
+826        		end;
+827
+828        	n_pess + 1;
+829
+830        	if dificul_enx =  1 then
+831        		dificul_enx1  +1;
+832        	else if dificul_enx =  2  then
+833        		dificul_enx2  +1;
+834        	else if dificul_enx =  3  then
+835        		dificul_enx3  +1;
+836        	else if dificul_enx =  4  then
+837        		dificul_enx4  +1;
+838        	else if dificul_enx =  9  then
+839        		dificul_enx5  +1;
+840
+841        	if last.UF or last.cat_mun or last.apond or last.cat_micro or last.cat_meso or last.macro or last.rm or last.controle then
+842        		output;
+843
+844        	/* contagem pais_nasc */
+845        data outCD.dom_pais_nasc;
+NOTE: Variable first.cat_micro is uninitialized.
+NOTE: Variable first.cat_meso is uninitialized.
+NOTE: Variable first.macro is uninitialized.
+NOTE: Variable first.rm is uninitialized.
+NOTE: Variable last.cat_micro is uninitialized.
+NOTE: Variable last.cat_meso is uninitialized.
+NOTE: Variable last.macro is uninitialized.
+NOTE: Variable last.rm is uninitialized.
+
+NOTE: There were 27 observations read from the data set OUTCD.AMOSTRA_PESS.
+NOTE: The data set OUTCD.DOM_DIFICUL_ENX has 16 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+846        	set outCD.amostra_pess;
+847        	by  UF cat_mun apond controle;
+848        	retain n_dom pais_nasc1 pais_nasc2 pais_nasc3 pais_nasc4 pais_nasc5 pais_nasc6 pais_nasc7 pais_nasc8 pais_nasc9
+849        		pais_nasc10 pais_nasc11 pais_nasc12 pais_nasc13 pais_nasc14 pais_nasc15 pais_nasc16 pais_nasc17 pais_nasc18
+850        		pais_nasc19 pais_nasc20 pais_nasc21 pais_nasc22 pais_nasc23 pais_nasc24 pais_nasc25 pais_nasc26 pais_nasc27
+851        		pais_nasc28 pais_nasc29 pais_nasc30 pais_nasc31 pais_nasc32 pais_nasc33 pais_nasc34 pais_nasc35 pais_nasc36
+852        		pais_nasc37 pais_nasc38 pais_nasc39 pais_nasc40 pais_nasc41 pais_nasc42 pais_nasc43 pais_nasc44 pais_nasc45
+853        		pais_nasc46 pais_nasc47 pais_nasc48 pais_nasc49 pais_nasc50 pais_nasc51 pais_nasc52 pais_nasc53 pais_nasc54
+854        		pais_nasc55 pais_nasc56 pais_nasc57 pais_nasc58 pais_nasc59 pais_nasc60 pais_nasc61 pais_nasc62 pais_nasc63
+855        		pais_nasc64 pais_nasc65 pais_nasc66 pais_nasc67 pais_nasc68 pais_nasc69 pais_nasc70 pais_nasc71 pais_nasc72
+856        		pais_nasc73 pais_nasc74 pais_nasc75 pais_nasc76 pais_nasc77 pais_nasc78 pais_nasc79 pais_nasc80 pais_nasc81
+857        		pais_nasc82 pais_nasc83 pais_nasc84 pais_nasc85 pais_nasc86 pais_nasc87 pais_nasc88 pais_nasc89 pais_nasc90
+858        		pais_nasc91 pais_nasc92 pais_nasc93 pais_nasc94 pais_nasc95 pais_nasc96 pais_nasc97 pais_nasc98 pais_nasc99
+859        		pais_nasc100 pais_nasc101 pais_nasc102 pais_nasc103 pais_nasc104 pais_nasc105 pais_nasc106 pais_nasc107
+860        		pais_nasc108 pais_nasc109 pais_nasc110 pais_nasc111 pais_nasc112 pais_nasc113 pais_nasc114 pais_nasc115
+861        		pais_nasc116 pais_nasc117 pais_nasc118 pais_nasc119 pais_nasc120 pais_nasc121 pais_nasc122 pais_nasc123
+862        		pais_nasc124 pais_nasc125 pais_nasc126 pais_nasc127 pais_nasc128 pais_nasc129 pais_nasc130 pais_nasc131
+863        		pais_nasc132 pais_nasc133 pais_nasc134 pais_nasc135 pais_nasc136 pais_nasc137 pais_nasc138 pais_nasc139
+864        		pais_nasc140 pais_nasc141 pais_nasc142 pais_nasc143 pais_nasc144 pais_nasc145 pais_nasc146 pais_nasc147
+865        		pais_nasc148 pais_nasc149 pais_nasc150 pais_nasc151 pais_nasc152 pais_nasc153 pais_nasc154 pais_nasc155
+866        		pais_nasc156 pais_nasc157 pais_nasc158 pais_nasc159 pais_nasc160 pais_nasc161 pais_nasc162 pais_nasc163
+867        		pais_nasc164 pais_nasc165 pais_nasc166 pais_nasc167 pais_nasc168 pais_nasc169 pais_nasc170 pais_nasc171
+868        		pais_nasc172 pais_nasc173 pais_nasc174 pais_nasc175 pais_nasc176 pais_nasc177 pais_nasc178 pais_nasc179
+869        		pais_nasc180 pais_nasc181 pais_nasc182 pais_nasc183 pais_nasc184 pais_nasc185 pais_nasc186 pais_nasc187
+870        		pais_nasc188 pais_nasc189 pais_nasc190 pais_nasc191 pais_nasc192 pais_nasc193 pais_nasc194 pais_nasc195
+871        		pais_nasc196 pais_nasc197 pais_nasc198 pais_nasc199  n_pess;
+872        	keep UF  cat_mun apond cat_micro cat_meso macro rm controle n_dom pais_nasc1 pais_nasc2 pais_nasc3
+873        		pais_nasc4 pais_nasc5 pais_nasc6 pais_nasc7 pais_nasc8 pais_nasc9  pais_nasc10 pais_nasc11
+874        		pais_nasc12 pais_nasc13 pais_nasc14 pais_nasc15 pais_nasc16 pais_nasc17 pais_nasc18
+875        		pais_nasc19 pais_nasc20 pais_nasc21 pais_nasc22 pais_nasc23 pais_nasc24 pais_nasc25 pais_nasc26 pais_nasc27
+876        		pais_nasc28 pais_nasc29 pais_nasc30 pais_nasc31 pais_nasc32 pais_nasc33 pais_nasc34 pais_nasc35 pais_nasc36
+877        		pais_nasc37 pais_nasc38 pais_nasc39 pais_nasc40 pais_nasc41 pais_nasc42 pais_nasc43 pais_nasc44 pais_nasc45
+878        		pais_nasc46 pais_nasc47 pais_nasc48 pais_nasc49 pais_nasc50 pais_nasc51 pais_nasc52 pais_nasc53 pais_nasc54
+879        		pais_nasc55 pais_nasc56 pais_nasc57 pais_nasc58 pais_nasc59 pais_nasc60 pais_nasc61 pais_nasc62 pais_nasc63
+880        		pais_nasc64 pais_nasc65 pais_nasc66 pais_nasc67 pais_nasc68 pais_nasc69 pais_nasc70 pais_nasc71 pais_nasc72
+881        		pais_nasc73 pais_nasc74 pais_nasc75 pais_nasc76 pais_nasc77 pais_nasc78 pais_nasc79 pais_nasc80 pais_nasc81
+882        		pais_nasc82 pais_nasc83 pais_nasc84 pais_nasc85 pais_nasc86 pais_nasc87 pais_nasc88 pais_nasc89 pais_nasc90
+883        		pais_nasc91 pais_nasc92 pais_nasc93 pais_nasc94 pais_nasc95 pais_nasc96 pais_nasc97 pais_nasc98 pais_nasc99
+884        		pais_nasc100 pais_nasc101 pais_nasc102 pais_nasc103 pais_nasc104 pais_nasc105 pais_nasc106 pais_nasc107
+885        		pais_nasc108 pais_nasc109 pais_nasc110 pais_nasc111 pais_nasc112 pais_nasc113 pais_nasc114 pais_nasc115
+886        		pais_nasc116 pais_nasc117 pais_nasc118 pais_nasc119 pais_nasc120 pais_nasc121 pais_nasc122 pais_nasc123
+887        		pais_nasc124 pais_nasc125 pais_nasc126 pais_nasc127 pais_nasc128 pais_nasc129 pais_nasc130 pais_nasc131
+888        		pais_nasc132 pais_nasc133 pais_nasc134 pais_nasc135 pais_nasc136 pais_nasc137 pais_nasc138 pais_nasc139
+889        		pais_nasc140 pais_nasc141 pais_nasc142 pais_nasc143 pais_nasc144 pais_nasc145 pais_nasc146 pais_nasc147
+890        		pais_nasc148 pais_nasc149 pais_nasc150 pais_nasc151 pais_nasc152 pais_nasc153 pais_nasc154 pais_nasc155
+891        		pais_nasc156 pais_nasc157 pais_nasc158 pais_nasc159 pais_nasc160 pais_nasc161 pais_nasc162 pais_nasc163
+892        		pais_nasc164 pais_nasc165 pais_nasc166 pais_nasc167 pais_nasc168 pais_nasc169 pais_nasc170 pais_nasc171
+893        		pais_nasc172 pais_nasc173 pais_nasc174 pais_nasc175 pais_nasc176 pais_nasc177 pais_nasc178 pais_nasc179
+894        		pais_nasc180 pais_nasc181 pais_nasc182 pais_nasc183 pais_nasc184 pais_nasc185 pais_nasc186 pais_nasc187
+895        		pais_nasc188 pais_nasc189 pais_nasc190 pais_nasc191 pais_nasc192 pais_nasc193 pais_nasc194 pais_nasc195
+896        		pais_nasc196 pais_nasc197 pais_nasc198 pais_nasc199  n_pess;
+897        	label n_dom  = "Número de domicílios"
+898        		n_pess = "Número de pessoas"
+899        		pais_nasc1="ÁFRICA DO SUL"
+900        		pais_nasc2="ANGOLA"
+901        		pais_nasc3="ARGÉLIA"
+902        		pais_nasc4="BENIN"
+903        		pais_nasc5="BOTSWANA"
+904        		pais_nasc6="BURKINA FASSO"
+905        		pais_nasc7="BURUNDI"
+906        		pais_nasc8="CABO VERDE"
+907        		pais_nasc9="CAMARÕES"
+908        		pais_nasc10="CHADE"
+909        		pais_nasc11="COMORES"
+910        		pais_nasc12="CONGO"
+911        		pais_nasc13="COSTA DO MARFIM"
+912        		pais_nasc14="DJIBUTI"
+913        		pais_nasc15="EGITO"
+914        		pais_nasc16="ERITRÉIA"
+915        		pais_nasc17="ETIÓPIA"
+916        		pais_nasc18="GABÃO"
+917        		pais_nasc19="GÂMBIA"
+918        		pais_nasc20="GANA"
+919        		pais_nasc21="GUINÉ"
+920        		pais_nasc22="GUINÉ BISSAU"
+921        		pais_nasc23="GUINÉ EQUATORIAL"
+922        		pais_nasc24="LESOTO"
+923        		pais_nasc25="LIBÉRIA"
+924        		pais_nasc26="LÍBIA"
+925        		pais_nasc27="MADAGASCAR"
+926        		pais_nasc28="MALAWI"
+927        		pais_nasc29="MALI"
+928        		pais_nasc30="MARROCOS"
+929        		pais_nasc31="MAURÍCIO"
+930        		pais_nasc32="MAURITÂNIA"
+931        		pais_nasc33="MOÇAMBIQUE"
+932        		pais_nasc34="NAMÍBIA"
+933        		pais_nasc35="NIGER"
+934        		pais_nasc36="NIGÉRIA"
+935        		pais_nasc37="QUÊNIA"
+936        		pais_nasc38="REPÚBLICA CENTRO AFRICANA"
+937        		pais_nasc39="REPÚBLICA DEMOCRÁTICA DO CONGO"
+938        		pais_nasc40="RUANDA"
+939        		pais_nasc41="SÃO TOMÉ E PRÍNCIPE"
+940        		pais_nasc42="SENEGAL"
+941        		pais_nasc43="SERRA LEOA"
+942        		pais_nasc44="SEYCHELLES"
+943        		pais_nasc45="SOMÁLIA"
+944        		pais_nasc46="SUAZILÂNDIA"
+945        		pais_nasc47="SUDÃO"
+946        		pais_nasc48="TANZÂNIA"
+947        		pais_nasc49="TOGO"
+948        		pais_nasc50="TUNÍSIA"
+949        		pais_nasc51="UGANDA"
+950        		pais_nasc52="ZÂMBIA"
+951        		pais_nasc53="ZIMBABUE"
+952        		pais_nasc54="ANTÍGUA E BARBUDA"
+953        		pais_nasc55="ARGENTINA"
+954        		pais_nasc56="BAHAMAS"
+955        		pais_nasc57="BARBADOS"
+956        		pais_nasc58="BELIZE"
+957        		pais_nasc59="BOLÍVIA"
+958        		pais_nasc60="CANADÁ"
+959        		pais_nasc61="CHILE"
+960        		pais_nasc62="COLÔMBIA"
+961        		pais_nasc63="COSTA RICA"
+962        		pais_nasc64="CUBA"
+963        		pais_nasc65="DOMINICA"
+964        		pais_nasc66="EL SALVADOR"
+965        		pais_nasc67="EQUADOR"
+966        		pais_nasc68="ESTADOS UNIDOS"
+967        		pais_nasc69="GRANADA"
+968        		pais_nasc70="GUATEMALA"
+969        		pais_nasc71="GUIANA"
+970        		pais_nasc72="GUIANA FRANCESA"
+971        		pais_nasc73="HAITI"
+972        		pais_nasc74="HONDURAS"
+973        		pais_nasc75="JAMAICA"
+974        		pais_nasc76="MÉXICO"
+975        		pais_nasc77="NICARÁGUA"
+976        		pais_nasc78="PANAMÁ"
+977        		pais_nasc79="PARAGUAI"
+978        		pais_nasc80="PERU"
+979        		pais_nasc81="REPÚBLICA DOMINICANA"
+980        		pais_nasc82="SANTA LÚCIA"
+981        		pais_nasc83="SÃO CRISTÓVÃO E NEVIS"
+982        		pais_nasc84="SAO VICENTE E GRANADINAS"
+983        		pais_nasc85="SURINAME"
+984        		pais_nasc86="TRINIDAD E TOBAGO"
+985        		pais_nasc87="URUGUAI"
+986        		pais_nasc88="VENEZUELA"
+987        		pais_nasc89="AFEGANISTÃO"
+988        		pais_nasc90="ARÁBIA SAUDITA"
+989        		pais_nasc91="ARMÊNIA"
+990        		pais_nasc92="AZERBAIDJÃO"
+991        		pais_nasc93="BAHREIN"
+992        		pais_nasc94="BANGLADESH"
+993        		pais_nasc95="BRUNEI DARUSSALAN"
+994        		pais_nasc96="BUTÃO"
+995        		pais_nasc97="CAMBOJA"
+996        		pais_nasc98="CASAQUISTÃO"
+997        		pais_nasc99="CATAR"
+998        		pais_nasc100="CHINA"
+999        		pais_nasc101="CHIPRE"
+1000       		pais_nasc102="CINGAPURA"
+1001       		pais_nasc103="EMIRADOS ÁRABES UNIDOS"
+1002       		pais_nasc104="FILIPINAS"
+1003       		pais_nasc105="GEÓRGIA"
+1004       		pais_nasc106="IÊMEN"
+1005       		pais_nasc107="ÍNDIA"
+1006       		pais_nasc108="INDONÉSIA"
+1007       		pais_nasc109="IRÃ"
+1008       		pais_nasc110="IRAQUE"
+1009       		pais_nasc111="ISRAEL"
+1010       		pais_nasc112="JAPÃO"
+1011       		pais_nasc113="JORDÂNIA"
+1012       		pais_nasc114="KUWAIT"
+1013       		pais_nasc115="LÍBANO"
+1014       		pais_nasc116="MALÁSIA"
+1015       		pais_nasc117="MALDIVAS"
+1016       		pais_nasc118="MIANMAR"
+1017       		pais_nasc119="MONGÓLIA"
+1018       		pais_nasc120="NEPAL"
+1019       		pais_nasc121="OMAN"
+1020       		pais_nasc122="PAQUISTÃO"
+1021       		pais_nasc123="QUIRGUISTÃO"
+1022       		pais_nasc124="REPÚBLICA DA COREIA"
+1023       		pais_nasc125="REPÚBLICA DEMOCRÁTICA POPULAR DO LAOS"
+1024       		pais_nasc126="REPÚBLICA POPULAR DEMOCRÁTICA DA COREIA"
+1025       		pais_nasc127="SÍRIA"
+1026       		pais_nasc128="SRI LANKA"
+1027       		pais_nasc129="TADJIQUISTÃO"
+1028       		pais_nasc130="TAILÂNDIA"
+1029       		pais_nasc131="TIMOR LESTE"
+1030       		pais_nasc132="TURCOMENISTÃO"
+1031       		pais_nasc133="TURQUIA"
+1032       		pais_nasc134="UZBEQUISTÃO"
+1033       		pais_nasc135="VIETNÃ"
+1034       		pais_nasc136="ALBÂNIA"
+1035       		pais_nasc137="ALEMANHA"
+1036       		pais_nasc138="ANDORRA"
+1037       		pais_nasc139="ÁUSTRIA"
+1038       		pais_nasc140="BELARUS"
+1039       		pais_nasc141="BÉLGICA"
+1040       		pais_nasc142="BÓSNIA E HERZEGOVINA"
+1041       		pais_nasc143="BULGÁRIA"
+1042       		pais_nasc144="CROÁCIA"
+1043       		pais_nasc145="DINAMARCA"
+1044       		pais_nasc146="ESCÓCIA"
+1045       		pais_nasc147="ESLOVÁQUIA"
+1046       		pais_nasc148="ESLOVÊNIA"
+1047       		pais_nasc149="ESPANHA"
+1048       		pais_nasc150="ESTÔNIA"
+1049       		pais_nasc151="FINLÂNDIA"
+1050       		pais_nasc152="FRANÇA"
+1051       		pais_nasc153="GRÉCIA"
+1052       		pais_nasc154="HOLANDA"
+1053       		pais_nasc155="HUNGRIA"
+1054       		pais_nasc156="INGLATERRA"
+1055       		pais_nasc157="IRLANDA"
+1056       		pais_nasc158="IRLANDA DO NORTE"
+1057       		pais_nasc159="ISLÂNDIA"
+1058       		pais_nasc160="ITÁLIA"
+1059       		pais_nasc161="LETÔNIA"
+1060       		pais_nasc162="LIECHTENSTEIN"
+1061       		pais_nasc163="LITUÂNIA"
+1062       		pais_nasc164="LUXEMBURGO"
+1063       		pais_nasc165="MACEDÔNIA"
+1064       		pais_nasc166="MALTA"
+1065       		pais_nasc167="MÔNACO"
+1066       		pais_nasc168="MONTENEGRO"
+1067       		pais_nasc169="NORUEGA"
+1068       		pais_nasc170="PAÍS DE GALES"
+1069       		pais_nasc171="POLÔNIA"
+1070       		pais_nasc172="PORTUGAL"
+1071       		pais_nasc173="REINO UNIDO"
+1072       		pais_nasc174="REPÚBLICA DA MOLDAVIA"
+1073       		pais_nasc175="REPÚBLICA TCHECA"
+1074       		pais_nasc176="ROMÊNIA"
+1075       		pais_nasc177="RÚSSIA"
+1076       		pais_nasc178="SAN MARINO"
+1077       		pais_nasc179="SÉRVIA"
+1078       		pais_nasc180="SUÉCIA"
+1079       		pais_nasc181="SUÍÇA"
+1080       		pais_nasc182="UCRÂNIA"
+1081       		pais_nasc183="VATICANO"
+1082       		pais_nasc184="AUSTRÁLIA"
+1083       		pais_nasc185="FEDERAÇÃO DOS ESTADOS DA MICRONÉSIA"
+1084       		pais_nasc186="FIJI"
+1085       		pais_nasc187="ILHAS MARSHALL"
+1086       		pais_nasc188="ILHAS SALOMÃO"
+1087       		pais_nasc189="KIRIBATI"
+1088       		pais_nasc190="NAURU"
+1089       		pais_nasc191="NOVA ZELÂNDIA"
+1090       		pais_nasc192="PALAU"
+1091       		pais_nasc193="PAPUA NOVA GUINÉ"
+1092       		pais_nasc194="SAMOA"
+1093       		pais_nasc195="TONGA"
+1094       		pais_nasc196="TUVALU"
+1095       		pais_nasc197="VANUATU"
+1096       		pais_nasc198="IGNORADO"
+1097       		pais_nasc199="NÃO SABIA PAÍS ESTRANGEIRO"
+1098               pais_nasc200="NA";
+1099
+1100       	if first.UF or first.cat_mun or first.apond or first.cat_micro or first.cat_meso or first.macro or first.rm or first.controle then
+1101       		do;
+1102       			n_dom  = 1;
+1103       			n_pess = 0;
+1104       			pais_nasc1=0;
+1105       			pais_nasc2=0;
+1106       			pais_nasc3=0;
+1107       			pais_nasc4=0;
+1108       			pais_nasc5=0;
+1109       			pais_nasc6=0;
+1110       			pais_nasc7=0;
+1111       			pais_nasc8=0;
+1112       			pais_nasc9=0;
+1113       			pais_nasc10=0;
+1114       			pais_nasc11=0;
+1115       			pais_nasc12=0;
+1116       			pais_nasc13=0;
+1117       			pais_nasc14=0;
+1118       			pais_nasc15=0;
+1119       			pais_nasc16=0;
+1120       			pais_nasc17=0;
+1121       			pais_nasc18=0;
+1122       			pais_nasc19=0;
+1123       			pais_nasc20=0;
+1124       			pais_nasc21=0;
+1125       			pais_nasc22=0;
+1126       			pais_nasc23=0;
+1127       			pais_nasc24=0;
+1128       			pais_nasc25=0;
+1129       			pais_nasc26=0;
+1130       			pais_nasc27=0;
+1131       			pais_nasc28=0;
+1132       			pais_nasc29=0;
+1133       			pais_nasc30=0;
+1134       			pais_nasc31=0;
+1135       			pais_nasc32=0;
+1136       			pais_nasc33=0;
+1137       			pais_nasc34=0;
+1138       			pais_nasc35=0;
+1139       			pais_nasc36=0;
+1140       			pais_nasc37=0;
+1141       			pais_nasc38=0;
+1142       			pais_nasc39=0;
+1143       			pais_nasc40=0;
+1144       			pais_nasc41=0;
+1145       			pais_nasc42=0;
+1146       			pais_nasc43=0;
+1147       			pais_nasc44=0;
+1148       			pais_nasc45=0;
+1149       			pais_nasc46=0;
+1150       			pais_nasc47=0;
+1151       			pais_nasc48=0;
+1152       			pais_nasc49=0;
+1153       			pais_nasc50=0;
+1154       			pais_nasc51=0;
+1155       			pais_nasc52=0;
+1156       			pais_nasc53=0;
+1157       			pais_nasc54=0;
+1158       			pais_nasc55=0;
+1159       			pais_nasc56=0;
+1160       			pais_nasc57=0;
+1161       			pais_nasc58=0;
+1162       			pais_nasc59=0;
+1163       			pais_nasc60=0;
+1164       			pais_nasc61=0;
+1165       			pais_nasc62=0;
+1166       			pais_nasc63=0;
+1167       			pais_nasc64=0;
+1168       			pais_nasc65=0;
+1169       			pais_nasc66=0;
+1170       			pais_nasc67=0;
+1171       			pais_nasc68=0;
+1172       			pais_nasc69=0;
+1173       			pais_nasc70=0;
+1174       			pais_nasc71=0;
+1175       			pais_nasc72=0;
+1176       			pais_nasc73=0;
+1177       			pais_nasc74=0;
+1178       			pais_nasc75=0;
+1179       			pais_nasc76=0;
+1180       			pais_nasc77=0;
+1181       			pais_nasc78=0;
+1182       			pais_nasc79=0;
+1183       			pais_nasc80=0;
+1184       			pais_nasc81=0;
+1185       			pais_nasc82=0;
+1186       			pais_nasc83=0;
+1187       			pais_nasc84=0;
+1188       			pais_nasc85=0;
+1189       			pais_nasc86=0;
+1190       			pais_nasc87=0;
+1191       			pais_nasc88=0;
+1192       			pais_nasc89=0;
+1193       			pais_nasc90=0;
+1194       			pais_nasc91=0;
+1195       			pais_nasc92=0;
+1196       			pais_nasc93=0;
+1197       			pais_nasc94=0;
+1198       			pais_nasc95=0;
+1199       			pais_nasc96=0;
+1200       			pais_nasc97=0;
+1201       			pais_nasc98=0;
+1202       			pais_nasc99=0;
+1203       			pais_nasc100=0;
+1204       			pais_nasc101=0;
+1205       			pais_nasc102=0;
+1206       			pais_nasc103=0;
+1207       			pais_nasc104=0;
+1208       			pais_nasc105=0;
+1209       			pais_nasc106=0;
+1210       			pais_nasc107=0;
+1211       			pais_nasc108=0;
+1212       			pais_nasc109=0;
+1213       			pais_nasc110=0;
+1214       			pais_nasc111=0;
+1215       			pais_nasc112=0;
+1216       			pais_nasc113=0;
+1217       			pais_nasc114=0;
+1218       			pais_nasc115=0;
+1219       			pais_nasc116=0;
+1220       			pais_nasc117=0;
+1221       			pais_nasc118=0;
+1222       			pais_nasc119=0;
+1223       			pais_nasc120=0;
+1224       			pais_nasc121=0;
+1225       			pais_nasc122=0;
+1226       			pais_nasc123=0;
+1227       			pais_nasc124=0;
+1228       			pais_nasc125=0;
+1229       			pais_nasc126=0;
+1230       			pais_nasc127=0;
+1231       			pais_nasc128=0;
+1232       			pais_nasc129=0;
+1233       			pais_nasc130=0;
+1234       			pais_nasc131=0;
+1235       			pais_nasc132=0;
+1236       			pais_nasc133=0;
+1237       			pais_nasc134=0;
+1238       			pais_nasc135=0;
+1239       			pais_nasc136=0;
+1240       			pais_nasc137=0;
+1241       			pais_nasc138=0;
+1242       			pais_nasc139=0;
+1243       			pais_nasc140=0;
+1244       			pais_nasc141=0;
+1245       			pais_nasc142=0;
+1246       			pais_nasc143=0;
+1247       			pais_nasc144=0;
+1248       			pais_nasc145=0;
+1249       			pais_nasc146=0;
+1250       			pais_nasc147=0;
+1251       			pais_nasc148=0;
+1252       			pais_nasc149=0;
+1253       			pais_nasc150=0;
+1254       			pais_nasc151=0;
+1255       			pais_nasc152=0;
+1256       			pais_nasc153=0;
+1257       			pais_nasc154=0;
+1258       			pais_nasc155=0;
+1259       			pais_nasc156=0;
+1260       			pais_nasc157=0;
+1261       			pais_nasc158=0;
+1262       			pais_nasc159=0;
+1263       			pais_nasc160=0;
+1264       			pais_nasc161=0;
+1265       			pais_nasc162=0;
+1266       			pais_nasc163=0;
+1267       			pais_nasc164=0;
+1268       			pais_nasc165=0;
+1269       			pais_nasc166=0;
+1270       			pais_nasc167=0;
+1271       			pais_nasc168=0;
+1272       			pais_nasc169=0;
+1273       			pais_nasc170=0;
+1274       			pais_nasc171=0;
+1275       			pais_nasc172=0;
+1276       			pais_nasc173=0;
+1277       			pais_nasc174=0;
+1278       			pais_nasc175=0;
+1279       			pais_nasc176=0;
+1280       			pais_nasc177=0;
+1281       			pais_nasc178=0;
+1282       			pais_nasc179=0;
+1283       			pais_nasc180=0;
+1284       			pais_nasc181=0;
+1285       			pais_nasc182=0;
+1286       			pais_nasc183=0;
+1287       			pais_nasc184=0;
+1288       			pais_nasc185=0;
+1289       			pais_nasc186=0;
+1290       			pais_nasc187=0;
+1291       			pais_nasc188=0;
+1292       			pais_nasc189=0;
+1293       			pais_nasc190=0;
+1294       			pais_nasc191=0;
+1295       			pais_nasc192=0;
+1296       			pais_nasc193=0;
+1297       			pais_nasc194=0;
+1298       			pais_nasc195=0;
+1299       			pais_nasc196=0;
+1300       			pais_nasc197=0;
+1301       			pais_nasc198=0;
+1302       			pais_nasc199=0;
+1303                   pais_nasc200=0;
+1304       		end;
+1305
+1306       	n_pess + 1;
+1307
+1308       	if pais_nasc =  8000710 then
+1309       		pais_nasc1  +1;
+1310       	else if pais_nasc =  8000024  then
+1311       		pais_nasc2  +1;
+1312       	else if pais_nasc =  8000012  then
+1313       		pais_nasc3  +1;
+1314       	else if pais_nasc =  8000204  then
+1315       		pais_nasc4  +1;
+1316       	else if pais_nasc =  8000072  then
+1317       		pais_nasc5  +1;
+1318       	else if pais_nasc =  8000854  then
+1319       		pais_nasc6  +1;
+1320       	else if pais_nasc =  8000108  then
+1321       		pais_nasc7  +1;
+1322       	else if pais_nasc =  8000132  then
+1323       		pais_nasc8  +1;
+1324       	else if pais_nasc =  8000120  then
+1325       		pais_nasc9  +1;
+1326       	else if pais_nasc =  8000148  then
+1327       		pais_nasc10  +1;
+1328       	else if pais_nasc =  8000174  then
+1329       		pais_nasc11  +1;
+1330       	else if pais_nasc =  8000178  then
+1331       		pais_nasc12  +1;
+1332       	else if pais_nasc =  8000384  then
+1333       		pais_nasc13  +1;
+1334       	else if pais_nasc =  8000262  then
+1335       		pais_nasc14  +1;
+1336       	else if pais_nasc =  8000818  then
+1337       		pais_nasc15  +1;
+1338       	else if pais_nasc =  8000232  then
+1339       		pais_nasc16  +1;
+1340       	else if pais_nasc =  8000231  then
+1341       		pais_nasc17  +1;
+1342       	else if pais_nasc =  8000266  then
+1343       		pais_nasc18  +1;
+1344       	else if pais_nasc =  8000270  then
+1345       		pais_nasc19  +1;
+1346       	else if pais_nasc =  8000288  then
+1347       		pais_nasc20  +1;
+1348       	else if pais_nasc =  8000324  then
+1349       		pais_nasc21  +1;
+1350       	else if pais_nasc =  8000624  then
+1351       		pais_nasc22  +1;
+1352       	else if pais_nasc =  8000226  then
+1353       		pais_nasc23  +1;
+1354       	else if pais_nasc =  8000426  then
+1355       		pais_nasc24  +1;
+1356       	else if pais_nasc =  8000430  then
+1357       		pais_nasc25  +1;
+1358       	else if pais_nasc =  8000434  then
+1359       		pais_nasc26  +1;
+1360       	else if pais_nasc =  8000450  then
+1361       		pais_nasc27  +1;
+1362       	else if pais_nasc =  8000454  then
+1363       		pais_nasc28  +1;
+1364       	else if pais_nasc =  8000466  then
+1365       		pais_nasc29  +1;
+1366       	else if pais_nasc =  8000504  then
+1367       		pais_nasc30  +1;
+1368       	else if pais_nasc =  8000480  then
+1369       		pais_nasc31  +1;
+1370       	else if pais_nasc =  8000478  then
+1371       		pais_nasc32  +1;
+1372       	else if pais_nasc =  8000508  then
+1373       		pais_nasc33  +1;
+1374       	else if pais_nasc =  8000516  then
+1375       		pais_nasc34  +1;
+1376       	else if pais_nasc =  8000562  then
+1377       		pais_nasc35  +1;
+1378       	else if pais_nasc =  8000566  then
+1379       		pais_nasc36  +1;
+1380       	else if pais_nasc =  8000404  then
+1381       		pais_nasc37  +1;
+1382       	else if pais_nasc =  8000140  then
+1383       		pais_nasc38  +1;
+1384       	else if pais_nasc =  8000180  then
+1385       		pais_nasc39  +1;
+1386       	else if pais_nasc =  8000646  then
+1387       		pais_nasc40  +1;
+1388       	else if pais_nasc =  8000678  then
+1389       		pais_nasc41  +1;
+1390       	else if pais_nasc =  8000686  then
+1391       		pais_nasc42  +1;
+1392       	else if pais_nasc =  8000694  then
+1393       		pais_nasc43  +1;
+1394       	else if pais_nasc =  8000690  then
+1395       		pais_nasc44  +1;
+1396       	else if pais_nasc =  8000706  then
+1397       		pais_nasc45  +1;
+1398       	else if pais_nasc =  8000748  then
+1399       		pais_nasc46  +1;
+1400       	else if pais_nasc =  8000736  then
+1401       		pais_nasc47  +1;
+1402       	else if pais_nasc =  8000834  then
+1403       		pais_nasc48  +1;
+1404       	else if pais_nasc =  8000768  then
+1405       		pais_nasc49  +1;
+1406       	else if pais_nasc =  8000788  then
+1407       		pais_nasc50  +1;
+1408       	else if pais_nasc =  8000800  then
+1409       		pais_nasc51  +1;
+1410       	else if pais_nasc =  8000894  then
+1411       		pais_nasc52  +1;
+1412       	else if pais_nasc =  8000716  then
+1413       		pais_nasc53  +1;
+1414       	else if pais_nasc =  8000028  then
+1415       		pais_nasc54  +1;
+1416       	else if pais_nasc =  8000032  then
+1417       		pais_nasc55  +1;
+1418       	else if pais_nasc =  8000044  then
+1419       		pais_nasc56  +1;
+1420       	else if pais_nasc =  8000052  then
+1421       		pais_nasc57  +1;
+1422       	else if pais_nasc =  8000084  then
+1423       		pais_nasc58  +1;
+1424       	else if pais_nasc =  8000068  then
+1425       		pais_nasc59  +1;
+1426       	else if pais_nasc =  8000124  then
+1427       		pais_nasc60  +1;
+1428       	else if pais_nasc =  8000152  then
+1429       		pais_nasc61  +1;
+1430       	else if pais_nasc =  8000170  then
+1431       		pais_nasc62  +1;
+1432       	else if pais_nasc =  8000188  then
+1433       		pais_nasc63  +1;
+1434       	else if pais_nasc =  8000192  then
+1435       		pais_nasc64  +1;
+1436       	else if pais_nasc =  8000212  then
+1437       		pais_nasc65  +1;
+1438       	else if pais_nasc =  8000222  then
+1439       		pais_nasc66  +1;
+1440       	else if pais_nasc =  8000218  then
+1441       		pais_nasc67  +1;
+1442       	else if pais_nasc =  8000840  then
+1443       		pais_nasc68  +1;
+1444       	else if pais_nasc =  8000308  then
+1445       		pais_nasc69  +1;
+1446       	else if pais_nasc =  8000320  then
+1447       		pais_nasc70  +1;
+1448       	else if pais_nasc =  8000328  then
+1449       		pais_nasc71  +1;
+1450       	else if pais_nasc =  8000254  then
+1451       		pais_nasc72  +1;
+1452       	else if pais_nasc =  8000332  then
+1453       		pais_nasc73  +1;
+1454       	else if pais_nasc =  8000340  then
+1455       		pais_nasc74  +1;
+1456       	else if pais_nasc =  8000388  then
+1457       		pais_nasc75  +1;
+1458       	else if pais_nasc =  8000484  then
+1459       		pais_nasc76  +1;
+1460       	else if pais_nasc =  8000558  then
+1461       		pais_nasc77  +1;
+1462       	else if pais_nasc =  8000591  then
+1463       		pais_nasc78  +1;
+1464       	else if pais_nasc =  8000600  then
+1465       		pais_nasc79  +1;
+1466       	else if pais_nasc =  8000604  then
+1467       		pais_nasc80  +1;
+1468       	else if pais_nasc =  8000214  then
+1469       		pais_nasc81  +1;
+1470       	else if pais_nasc =  8000662  then
+1471       		pais_nasc82  +1;
+1472       	else if pais_nasc =  8000659  then
+1473       		pais_nasc83  +1;
+1474       	else if pais_nasc =  8000670  then
+1475       		pais_nasc84  +1;
+1476       	else if pais_nasc =  8000740  then
+1477       		pais_nasc85  +1;
+1478       	else if pais_nasc =  8000780  then
+1479       		pais_nasc86  +1;
+1480       	else if pais_nasc =  8000858  then
+1481       		pais_nasc87  +1;
+1482       	else if pais_nasc =  8000862  then
+1483       		pais_nasc88  +1;
+1484       	else if pais_nasc =  8000004  then
+1485       		pais_nasc89  +1;
+1486       	else if pais_nasc =  8000682  then
+1487       		pais_nasc90  +1;
+1488       	else if pais_nasc =  8000051  then
+1489       		pais_nasc91  +1;
+1490       	else if pais_nasc =  8000031  then
+1491       		pais_nasc92  +1;
+1492       	else if pais_nasc =  8000048  then
+1493       		pais_nasc93  +1;
+1494       	else if pais_nasc =  8000050  then
+1495       		pais_nasc94  +1;
+1496       	else if pais_nasc =  8000096  then
+1497       		pais_nasc95  +1;
+1498       	else if pais_nasc =  8000064  then
+1499       		pais_nasc96  +1;
+1500       	else if pais_nasc =  8000116  then
+1501       		pais_nasc97  +1;
+1502       	else if pais_nasc =  8000398  then
+1503       		pais_nasc98  +1;
+1504       	else if pais_nasc =  8000634  then
+1505       		pais_nasc99  +1;
+1506       	else if pais_nasc =  8000156  then
+1507       		pais_nasc100  +1;
+1508       	else if pais_nasc =  8000196  then
+1509       		pais_nasc101  +1;
+1510       	else if pais_nasc =  8000702  then
+1511       		pais_nasc102  +1;
+1512       	else if pais_nasc =  8000784  then
+1513       		pais_nasc103  +1;
+1514       	else if pais_nasc =  8000608  then
+1515       		pais_nasc104  +1;
+1516       	else if pais_nasc =  8000268  then
+1517       		pais_nasc105  +1;
+1518       	else if pais_nasc =  8000887  then
+1519       		pais_nasc106  +1;
+1520       	else if pais_nasc =  8000356  then
+1521       		pais_nasc107  +1;
+1522       	else if pais_nasc =  8000360  then
+1523       		pais_nasc108  +1;
+1524       	else if pais_nasc =  8000364  then
+1525       		pais_nasc109  +1;
+1526       	else if pais_nasc =  8000368  then
+1527       		pais_nasc110  +1;
+1528       	else if pais_nasc =  8000376  then
+1529       		pais_nasc111  +1;
+1530       	else if pais_nasc =  8000392  then
+1531       		pais_nasc112  +1;
+1532       	else if pais_nasc =  8000400  then
+1533       		pais_nasc113  +1;
+1534       	else if pais_nasc =  8000414  then
+1535       		pais_nasc114  +1;
+1536       	else if pais_nasc =  8000422  then
+1537       		pais_nasc115  +1;
+1538       	else if pais_nasc =  8000458  then
+1539       		pais_nasc116  +1;
+1540       	else if pais_nasc =  8000462  then
+1541       		pais_nasc117  +1;
+1542       	else if pais_nasc =  8000104  then
+1543       		pais_nasc118  +1;
+1544       	else if pais_nasc =  8000496  then
+1545       		pais_nasc119  +1;
+1546       	else if pais_nasc =  8000524  then
+1547       		pais_nasc120  +1;
+1548       	else if pais_nasc =  8000512  then
+1549       		pais_nasc121  +1;
+1550       	else if pais_nasc =  8000586  then
+1551       		pais_nasc122  +1;
+1552       	else if pais_nasc =  8000417  then
+1553       		pais_nasc123  +1;
+1554       	else if pais_nasc =  8000410  then
+1555       		pais_nasc124  +1;
+1556       	else if pais_nasc =  8000418  then
+1557       		pais_nasc125  +1;
+1558       	else if pais_nasc =  8000408  then
+1559       		pais_nasc126  +1;
+1560       	else if pais_nasc =  8000760  then
+1561       		pais_nasc127  +1;
+1562       	else if pais_nasc =  8000144  then
+1563       		pais_nasc128  +1;
+1564       	else if pais_nasc =  8000762  then
+1565       		pais_nasc129  +1;
+1566       	else if pais_nasc =  8000764  then
+1567       		pais_nasc130  +1;
+1568       	else if pais_nasc =  8000626  then
+1569       		pais_nasc131  +1;
+1570       	else if pais_nasc =  8000795  then
+1571       		pais_nasc132  +1;
+1572       	else if pais_nasc =  8000792  then
+1573       		pais_nasc133  +1;
+1574       	else if pais_nasc =  8000860  then
+1575       		pais_nasc134  +1;
+1576       	else if pais_nasc =  8000704  then
+1577       		pais_nasc135  +1;
+1578       	else if pais_nasc =  8000008  then
+1579       		pais_nasc136  +1;
+1580       	else if pais_nasc =  8000276  then
+1581       		pais_nasc137  +1;
+1582       	else if pais_nasc =  8000020  then
+1583       		pais_nasc138  +1;
+1584       	else if pais_nasc =  8000040  then
+1585       		pais_nasc139  +1;
+1586       	else if pais_nasc =  8000112  then
+1587       		pais_nasc140  +1;
+1588       	else if pais_nasc =  8000056  then
+1589       		pais_nasc141  +1;
+1590       	else if pais_nasc =  8000070  then
+1591       		pais_nasc142  +1;
+1592       	else if pais_nasc =  8000100  then
+1593       		pais_nasc143  +1;
+1594       	else if pais_nasc =  8000191  then
+1595       		pais_nasc144  +1;
+1596       	else if pais_nasc =  8000208  then
+1597       		pais_nasc145  +1;
+1598       	else if pais_nasc =  8000826  then
+1599       		pais_nasc146  +1;
+1600       	else if pais_nasc =  8000703  then
+1601       		pais_nasc147  +1;
+1602       	else if pais_nasc =  8000705  then
+1603       		pais_nasc148  +1;
+1604       	else if pais_nasc =  8000724  then
+1605       		pais_nasc149  +1;
+1606       	else if pais_nasc =  8000233  then
+1607       		pais_nasc150  +1;
+1608       	else if pais_nasc =  8000246  then
+1609       		pais_nasc151  +1;
+1610       	else if pais_nasc =  8000250  then
+1611       		pais_nasc152  +1;
+1612       	else if pais_nasc =  8000300  then
+1613       		pais_nasc153  +1;
+1614       	else if pais_nasc =  8000528  then
+1615       		pais_nasc154  +1;
+1616       	else if pais_nasc =  8000348  then
+1617       		pais_nasc155  +1;
+1618       	else if pais_nasc =  8000826  then
+1619       		pais_nasc156  +1;
+1620       	else if pais_nasc =  8000372  then
+1621       		pais_nasc157  +1;
+1622       	else if pais_nasc =  8000826  then
+1623       		pais_nasc158  +1;
+1624       	else if pais_nasc =  8000352  then
+1625       		pais_nasc159  +1;
+1626       	else if pais_nasc =  8000380  then
+1627       		pais_nasc160  +1;
+1628       	else if pais_nasc =  8000428  then
+1629       		pais_nasc161  +1;
+1630       	else if pais_nasc =  8000438  then
+1631       		pais_nasc162  +1;
+1632       	else if pais_nasc =  8000440  then
+1633       		pais_nasc163  +1;
+1634       	else if pais_nasc =  8000442  then
+1635       		pais_nasc164  +1;
+1636       	else if pais_nasc =  8000807  then
+1637       		pais_nasc165  +1;
+1638       	else if pais_nasc =  8000470  then
+1639       		pais_nasc166  +1;
+1640       	else if pais_nasc =  8000492  then
+1641       		pais_nasc167  +1;
+1642       	else if pais_nasc =  8000499  then
+1643       		pais_nasc168  +1;
+1644       	else if pais_nasc =  8000578  then
+1645       		pais_nasc169  +1;
+1646       	else if pais_nasc =  8000826  then
+1647       		pais_nasc170  +1;
+1648       	else if pais_nasc =  8000616  then
+1649       		pais_nasc171  +1;
+1650       	else if pais_nasc =  8000620  then
+1651       		pais_nasc172  +1;
+1652       	else if pais_nasc =  8000826  then
+1653       		pais_nasc173  +1;
+1654       	else if pais_nasc =  8000498  then
+1655       		pais_nasc174  +1;
+1656       	else if pais_nasc =  8000203  then
+1657       		pais_nasc175  +1;
+1658       	else if pais_nasc =  8000642  then
+1659       		pais_nasc176  +1;
+1660       	else if pais_nasc =  8000643  then
+1661       		pais_nasc177  +1;
+1662       	else if pais_nasc =  8000674  then
+1663       		pais_nasc178  +1;
+1664       	else if pais_nasc =  8000688  then
+1665       		pais_nasc179  +1;
+1666       	else if pais_nasc =  8000752  then
+1667       		pais_nasc180  +1;
+1668       	else if pais_nasc =  8000756  then
+1669       		pais_nasc181  +1;
+1670       	else if pais_nasc =  8000804  then
+1671       		pais_nasc182  +1;
+1672       	else if pais_nasc =  8000336  then
+1673       		pais_nasc183  +1;
+1674       	else if pais_nasc =  8000036  then
+1675       		pais_nasc184  +1;
+1676       	else if pais_nasc =  8000583  then
+1677       		pais_nasc185  +1;
+1678       	else if pais_nasc =  8000242  then
+1679       		pais_nasc186  +1;
+1680       	else if pais_nasc =  8000584  then
+1681       		pais_nasc187  +1;
+1682       	else if pais_nasc =  8000090  then
+1683       		pais_nasc188  +1;
+1684       	else if pais_nasc =  8000296  then
+1685       		pais_nasc189  +1;
+1686       	else if pais_nasc =  8000520  then
+1687       		pais_nasc190  +1;
+1688       	else if pais_nasc =  8000554  then
+1689       		pais_nasc191  +1;
+1690       	else if pais_nasc =  8000585  then
+1691       		pais_nasc192  +1;
+1692       	else if pais_nasc =  8000598  then
+1693       		pais_nasc193  +1;
+1694       	else if pais_nasc =  8000882  then
+1695       		pais_nasc194  +1;
+1696       	else if pais_nasc =  8000776  then
+1697       		pais_nasc195  +1;
+1698       	else if pais_nasc =  8000798  then
+1699       		pais_nasc196  +1;
+1700       	else if pais_nasc =  8000548  then
+1701       		pais_nasc197  +1;
+1702       	else if pais_nasc =  8000998  then
+1703       		pais_nasc198  +1;
+1704       	else if pais_nasc =  8000999  then
+1705       		pais_nasc199  +1;
+1706           else if pais_nasc =.  then
+1707       		pais_nasc2000  +1;
+1708
+1709       	if last.UF or last.cat_mun or last.apond or last.cat_micro or last.cat_meso or last.macro or last.rm or last.controle then
+1710       		output;
+1711
+1712       	/* instrucao */
+1713       data outCD.dom_instrucao;
+NOTE: Variable first.cat_micro is uninitialized.
+NOTE: Variable first.cat_meso is uninitialized.
+NOTE: Variable first.macro is uninitialized.
+NOTE: Variable first.rm is uninitialized.
+NOTE: Variable last.cat_micro is uninitialized.
+NOTE: Variable last.cat_meso is uninitialized.
+NOTE: Variable last.macro is uninitialized.
+NOTE: Variable last.rm is uninitialized.
+
+NOTE: There were 27 observations read from the data set OUTCD.AMOSTRA_PESS.
+NOTE: The data set OUTCD.DOM_PAIS_NASC has 16 observations and 209 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+1714       	set outCD.amostra_pess;
+1715       	by  UF cat_mun apond controle;
+1716       	retain n_dom instrucao1 instrucao2 instrucao3 instrucao4 instrucao5  n_pess;
+1717       	keep UF  cat_mun apond cat_micro cat_meso macro rm controle n_dom instrucao1 instrucao2 instrucao3 instrucao4 instrucao5 n_pess;
+1718       	label n_dom  = "Número de domicílios"
+1719       		n_pess = "Número de pessoas"
+1720       		instrucao1="Sem instrução e fundamental incompleto"
+1721       		instrucao2="Fundamental completo e médio incompleto"
+1722       		instrucao3="Médio completo e superior incompleto"
+1723       		instrucao4="Superior completo"
+1724       		instrucao5="Não determinado";
+1725
+1726       	if first.UF or first.cat_mun or first.apond or first.cat_micro or first.cat_meso or first.macro or first.rm or first.controle then
+1727       		do;
+1728       			n_dom  = 1;
+1729       			n_pess = 0;
+1730       			instrucao1=0;
+1731       			instrucao2=0;
+1732       			instrucao3=0;
+1733       			instrucao4=0;
+1734       			instrucao5=0;
+1735       		end;
+1736
+1737       	n_pess + 1;
+1738
+1739       	if instrucao =  1 then
+1740       		instrucao1  +1;
+1741       	else if instrucao =  2  then
+1742       		instrucao2  +1;
+1743       	else if instrucao =  3  then
+1744       		instrucao3  +1;
+1745       	else if instrucao =  4  then
+1746       		instrucao4  +1;
+1747       	else if instrucao =  5  then
+1748       		instrucao5  +1;
+1749
+1750       	if last.UF or last.cat_mun or last.apond or last.cat_micro or last.cat_meso or last.macro or last.rm or last.controle then
+1751       		output;
+1752       run;
+NOTE: Variable first.cat_micro is uninitialized.
+NOTE: Variable first.cat_meso is uninitialized.
+NOTE: Variable first.macro is uninitialized.
+NOTE: Variable first.rm is uninitialized.
+NOTE: Variable last.cat_micro is uninitialized.
+NOTE: Variable last.cat_meso is uninitialized.
+NOTE: Variable last.macro is uninitialized.
+NOTE: Variable last.rm is uninitialized.
+
+NOTE: There were 27 observations read from the data set OUTCD.AMOSTRA_PESS.
+NOTE: The data set OUTCD.DOM_INSTRUCAO has 16 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+1753
+1754       /* Faz junção dos datasets gerados pelo P04 */
+1755       data outcd.dom_cen_f4;
+1756       	merge outcd.dom_sexo outcd.dom_idade outcd.dom_cor_raca outcd.dom_dificul_cam outcd.dom_dificul_ouv outcd.dom_dificul_enx outcd.dom_pais_nasc outcd.dom_instrucao;
+1757       by UF cat_mun apond controle;
+1758       run;
+
+NOTE: There were 16 observations read from the data set OUTCD.DOM_SEXO.
+NOTE: There were 16 observations read from the data set OUTCD.DOM_IDADE.
+NOTE: There were 16 observations read from the data set OUTCD.DOM_COR_RACA.
+NOTE: There were 16 observations read from the data set OUTCD.DOM_DIFICUL_CAM.
+NOTE: There were 16 observations read from the data set OUTCD.DOM_DIFICUL_OUV.
+NOTE: There were 16 observations read from the data set OUTCD.DOM_DIFICUL_ENX.
+NOTE: There were 16 observations read from the data set OUTCD.DOM_PAIS_NASC.
+NOTE: There were 16 observations read from the data set OUTCD.DOM_INSTRUCAO.
+NOTE: The data set OUTCD.DOM_CEN_F4 has 16 observations and 377 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+1759
+1760       proc print data=outcd.dom_cen_f4(obs=5); var UF cat_mun apond controle n_dom n_pess sexo1 sexo2; run;
+
+NOTE: There were 5 observations read from the data set OUTCD.DOM_CEN_F4.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
